@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>提案資料ビルダー</title>
+<link rel="stylesheet" href="./画面スタイル.css">
+<link rel="icon" href="./favicon.ico" type="image/x-icon">
+<script src="./同梱ライブラリ/画像化ライブラリ.js"></script>
+<script src="./同梱ライブラリ/PDFライブラリ.js"></script>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-actions">
+      <button class="btn" id="undo-button" type="button" onclick="undoHistory()">↻</button>
+      <button class="btn" id="redo-button" type="button" onclick="redoHistory()">↺</button>
+      <button class="btn" type="button" onclick="openTemplateManager('template')">テンプレ</button>
+      <button class="btn" type="button" onclick="openTemplateManager('gift')">プレゼント</button>
+      <button class="btn" type="button" onclick="openTemplateManager('happy')">ハッピー</button>
+      <button class="btn" type="button" onclick="openReviewPanel()">最終チェック</button>
+      <button class="btn btn-ghost" type="button" onclick="resetState()">リスタート</button>
+      <button class="btn" type="button" onclick="exportPDF()">PDF</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="panel">
+      <div class="panel-header">
+        <h2>スライド構成</h2>
+        <p>スライドの表示切替、選択、並び順変更をここでまとめて操作できます。</p>
+        <div class="summary-grid" id="summary-grid"></div>
+      </div>
+      <div class="panel-scroll">
+        <div class="panel-body sidebar-tools">
+          <div class="mini-actions">
+            <button class="mini-btn" type="button" onclick="setAllSlidesVisible(true)">全て表示</button>
+            <button class="mini-btn" type="button" onclick="setAllSlidesVisible(false)">全て非表示</button>
+            <button class="mini-btn" type="button" onclick="selectFirstVisible()">最初の表示ページへ</button>
+          </div>
+          <div id="quick-edit-panel"></div>
+          <div id="guided-start-panel"></div>
+        </div>
+        <div class="slide-list" id="slide-list"></div>
+      </div>
+    </aside>
+
+    <section class="panel">
+      <div class="editor-wrap">
+        <div class="editor-toolbar">
+          <div class="editor-tabs">
+            <button class="tab active" id="tab-content" type="button" onclick="setEditorTab('content')">文章を編集</button>
+            <button class="tab" id="tab-design" type="button" onclick="setEditorTab('design')">見た目を調整</button>
+            <button class="tab" id="tab-email" type="button" onclick="setEditorTab('email')">テンプレメール</button>
+          </div>
+          <div class="editor-title" id="editor-title"></div>
+        </div>
+        <div class="editor-content" id="editor-content"></div>
+      </div>
+    </section>
+
+    <aside class="panel preview-panel">
+      <div class="preview-wrap">
+        <div class="preview-controls">
+          <div>
+            <h2 class="preview-heading">仕上がり確認</h2>
+            <p class="preview-sub">右のページ内を直接クリックして、ブロックごとに移動やサイズ調整ができます。必要に応じて、1ページ表示と全ページ表示も切り替えられます。</p>
+          </div>
+          <div class="segmented">
+            <button class="active" id="preview-current" type="button" onclick="setPreviewMode('current')">このページだけ見る</button>
+            <button id="preview-all" type="button" onclick="setPreviewMode('all')">全ページを見る</button>
+          </div>
+          <div class="range-row preview-scale-row">
+            <label for="preview-scale">拡大率</label>
+            <input id="preview-scale" type="range" min="40" max="100" step="1" value="45" oninput="updateStyleValue('previewScale', this.value); syncValueLabel('preview-scale-value', this.value, '%')">
+            <div class="range-value" id="preview-scale-value">45%</div>
+          </div>
+          <div id="preview-block-toolbar"></div>
+        </div>
+        <div class="preview-scroll">
+          <div class="preview-list" id="preview-list"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<input id="share-file-input" type="file" accept=".json,application/json" class="hidden" onchange="importSharedFile(event)">
+<input id="template-file-input" type="file" accept=".json,application/json" class="hidden" onchange="importMasterTemplateFile(event)">
+
+<div id="pdf-render-area"></div>
+
+<div class="export-overlay" id="export-overlay">
+  <div class="export-dialog">
+    <h3>PDF を保存しています</h3>
+    <p id="export-status">ページを準備しています…</p>
+    <div class="export-progress"><div class="export-progress-bar" id="export-progress-bar"></div></div>
+    <div class="export-progress-text" id="export-progress-text">0%</div>
+  </div>
+</div>
+
+<div class="storage-overlay hidden" id="storage-overlay">
+  <div class="storage-dialog">
+    <div class="storage-head">
+      <div>
+        <h3 id="storage-title">保存パターンを開く</h3>
+        <p id="storage-subtitle">このアプリ内に保存してある内容を開けます。</p>
+      </div>
+      <button class="storage-close" type="button" onclick="closeSaveManager()">閉じる</button>
+    </div>
+
+    <div class="storage-save-form hidden" id="storage-save-form">
+      <label class="field-label" for="snapshot-name">保存パターン名</label>
+      <div class="storage-save-row">
+        <input class="input" id="snapshot-name" type="text" placeholder="例：4月提案版">
+        <button class="btn" type="button" onclick="saveCurrentSnapshot()">この名前で追加保存</button>
+      </div>
+      <p class="storage-note">保存した内容はこのパソコン内に残ります。名前を変えて複数パターン保存できます。</p>
+    </div>
+
+    <div class="storage-list-wrap">
+      <div class="storage-list-head">
+        <h4>保存パターン一覧</h4>
+        <span id="storage-count">0件</span>
+      </div>
+      <div class="storage-list" id="storage-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="template-overlay hidden" id="template-overlay">
+  <div class="template-dialog">
+    <div class="template-head">
+      <div>
+        <h3 id="template-title">登録テンプレート一覧</h3>
+        <p id="template-subtitle">使う・編集・相手へ送る（プレゼント）をこの一覧から行えます。受け取りはハッピーです。</p>
+      </div>
+      <div class="template-head-actions">
+        <button class="btn btn-ghost" id="template-primary-action" type="button" onclick="saveCurrentMasterTemplate()">新規テンプレ作成</button>
+        <button class="storage-close" type="button" onclick="closeTemplateManager()">閉じる</button>
+      </div>
+    </div>
+
+    <div class="template-focus-tabs">
+      <button class="mini-btn is-selected" id="template-focus-template" type="button" onclick="setTemplateManagerFocus('template')">テンプレ</button>
+      <button class="mini-btn" id="template-focus-gift" type="button" onclick="setTemplateManagerFocus('gift')">プレゼント</button>
+      <button class="mini-btn" id="template-focus-happy" type="button" onclick="setTemplateManagerFocus('happy')">ハッピー</button>
+    </div>
+
+    <div class="template-receive-card hidden" id="template-receive-card">
+      <p>テンプレート共有ファイルを受け取る場合は、ここからハッピーを実行してください。</p>
+      <button class="btn" type="button" onclick="openMasterTemplateImport()">ハッピーで受け取る</button>
+    </div>
+
+    <div class="storage-list-wrap">
+      <div class="storage-list-head">
+        <h4 id="template-list-title">登録テンプレート一覧</h4>
+        <span id="template-count">0件</span>
+      </div>
+      <div class="storage-list" id="template-list"></div>
+    </div>
+  </div>
+</div>
+
+<div class="review-overlay hidden" id="review-overlay">
+  <div class="review-dialog">
+    <div class="storage-head">
+      <div>
+        <h3>PDF前の最終チェック</h3>
+        <p>抜けやすい項目をまとめて確認できます。必要な場所へすぐ移動して修正できます。</p>
+      </div>
+      <button class="storage-close" type="button" onclick="closeReviewPanel()">閉じる</button>
+    </div>
+    <div class="review-summary-grid" id="review-summary-grid"></div>
+    <div class="review-list" id="review-list"></div>
+  </div>
+</div>
+
+<script src="./スライド定義.js"></script>
+<script src="./画面制御.js"></script>
+</body>
+</html>
