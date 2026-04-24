@@ -4450,10 +4450,10 @@ function normalizeTemplateManagerFocus(mode) {
 function getTemplateManagerModeConfig(focus) {
   if (focus === "gift") {
     return {
-      title: "プレゼント（共有テンプレ書きだし）",
-      subtitle: "相手へ送るテンプレートを書きだす専用画面です。共有前の確認・複製・名前調整もここで完結します。",
-      listTitle: "プレゼント候補一覧",
-      emptyMessage: "プレゼントできるテンプレートがありません。<br>先に「今の資料をテンプレ登録」で追加してください。",
+      title: "テンプレートの書き出し",
+      subtitle: "共有用ファイル（.json）を書き出して、他の担当者へテンプレートを渡せます。複製・名前調整もここで完結します。",
+      listTitle: "書き出しできるテンプレート一覧",
+      emptyMessage: "書き出せるテンプレートがありません。<br>先に「今の資料をテンプレ登録」で追加してください。",
       primaryActionLabel: "今の資料をテンプレ登録",
       primaryAction: saveCurrentMasterTemplate,
       primaryActionGhost: true
@@ -4461,18 +4461,18 @@ function getTemplateManagerModeConfig(focus) {
   }
   if (focus === "happy") {
     return {
-      title: "ハッピー（共有テンプレ受け取り）",
-      subtitle: "受け取ったテンプレートを追加し、すぐに資料へ反映できます。まずは上の受け取りボタンから進めてください。",
-      listTitle: "受け取り後に使えるテンプレート一覧",
-      emptyMessage: "まだ受け取り済みテンプレートがありません。<br>上の「ハッピーで受け取る」から共有ファイルを読み込んでください。",
-      primaryActionLabel: "ハッピーで受け取る",
+      title: "テンプレートの読み込み",
+      subtitle: "他の担当者から受け取った共有ファイル（.json）を取り込み、そのまま資料へ反映できます。まずは上の読み込みボタンから進めてください。",
+      listTitle: "読み込み後に使えるテンプレート一覧",
+      emptyMessage: "まだ読み込み済みのテンプレートがありません。<br>上の「ファイルから読み込む」から共有ファイルを取り込んでください。",
+      primaryActionLabel: "ファイルから読み込む",
       primaryAction: openMasterTemplateImport,
       primaryActionGhost: false
     };
   }
   return {
     title: "登録テンプレート一覧",
-    subtitle: "普段使うテンプレートの適用・編集・更新・初期設定を管理します。共有はプレゼント、受け取りはハッピーを使います。",
+    subtitle: "普段使うテンプレートの適用・編集・更新・初期設定を管理します。ファイル共有は「書き出し」「読み込み」タブから行えます。",
     listTitle: "テンプレート管理一覧",
     emptyMessage: "登録テンプレートがありません。<br>「今の資料をテンプレ登録」で作成してください。",
     primaryActionLabel: "今の資料をテンプレ登録",
@@ -4485,7 +4485,7 @@ function renderTemplateManagerActions(template, focus, isDefault, isSystem) {
   const actions = [];
 
   if (focus === "gift") {
-    actions.push(`<button class="storage-action storage-action-primary" type="button" onclick="exportMasterTemplate('${template.id}')">プレゼント</button>`);
+    actions.push(`<button class="storage-action storage-action-primary" type="button" onclick="exportMasterTemplate('${template.id}')">ファイルに書き出し</button>`);
     actions.push(`<button class="storage-action" type="button" onclick="editMasterTemplate('${template.id}')">開いて確認</button>`);
     actions.push(`<button class="storage-action" type="button" onclick="duplicateMasterTemplate('${template.id}')">複製</button>`);
     if (!isSystem) {
