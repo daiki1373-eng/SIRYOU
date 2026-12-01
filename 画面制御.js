@@ -33,7 +33,6 @@ const SYSTEM_TEMPLATE_IDS = [
 ];
 const PRIMARY_SYSTEM_TEMPLATE_ID = SYSTEM_TEMPLATE_IDS[0];
 const SYSTEM_TEMPLATE_ID_SET = new Set(SYSTEM_TEMPLATE_IDS);
-const KB_LOGO_RELATIVE_PATH = "./素材/求人ボックスロゴ.png";
 
 const NUMERIC_STYLE_KEYS = new Set([
   "titleSize",
@@ -3397,7 +3396,7 @@ function renderSlide(slide, index, options = {}) {
         ${renderEditableBlock(slide, "cover-main", "表紙の中央ブロック", `
         <div class="cover-center">
           <div class="brand-lockup">
-            <img class="kb-logo-image" src="${KB_LOGO_RELATIVE_PATH}" alt="求人ボックス ロゴ">
+            <span class="brand-word">求人ボックス</span>
           </div>
           <div class="cover-line"></div>
           <div class="cover-sub">${text("subtitle")}</div>
@@ -3703,7 +3702,7 @@ function renderSlide(slide, index, options = {}) {
         ${renderEditableBlock(slide, "closing-main", "裏表紙の中央ブロック", `
         <div class="closing-center">
           <div class="brand-lockup">
-            <img class="kb-logo-image" src="${KB_LOGO_RELATIVE_PATH}" alt="求人ボックス ロゴ">
+            <span class="brand-word">求人ボックス</span>
           </div>
           <div class="closing-company">${text("company")}</div>
           <div class="closing-div">${rich("division")}</div>
@@ -5010,48 +5009,6 @@ function getPrintableBaseHref() {
   }
 }
 
-async function imageUrlToDataUrl(url) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = img.naturalWidth || img.width;
-        canvas.height = img.naturalHeight || img.height;
-        const context = canvas.getContext("2d");
-        if (!context) {
-          resolve("");
-          return;
-        }
-        context.drawImage(img, 0, 0);
-        resolve(canvas.toDataURL("image/png"));
-      } catch (error) {
-        resolve("");
-      }
-    };
-    img.onerror = () => resolve("");
-    img.src = url;
-  });
-}
-
-async function resolvePrintableLogoSrc() {
-  const absoluteLogoUrl = (() => {
-    try {
-      return new URL(KB_LOGO_RELATIVE_PATH, getPrintableBaseHref()).href;
-    } catch (error) {
-      return KB_LOGO_RELATIVE_PATH;
-    }
-  })();
-  const dataUrl = await imageUrlToDataUrl(absoluteLogoUrl);
-  return dataUrl || absoluteLogoUrl;
-}
-
-function replacePrintableLogoSource(html, logoSrc) {
-  const safeLogoSrc = escapeHtml(logoSrc || KB_LOGO_RELATIVE_PATH);
-  const logoSrcPattern = /src="\.\/素材\/求人ボックスロゴ\.png"/g;
-  return html.replace(logoSrcPattern, `src="${safeLogoSrc}"`);
-}
-
 async function waitForElementImages(element, timeoutMs = 3200) {
   if (!element) {
     return;
@@ -5109,13 +5066,11 @@ async function readAppStylesheet() {
 async function buildPrintableHtml(activeSlides) {
   const cssText = await readAppStylesheet();
   const printableBaseHref = getPrintableBaseHref();
-  const printableLogoSrc = await resolvePrintableLogoSrc();
   const slidesHtml = activeSlides.map((slide, index) => `
     <section class="print-page">
       ${renderSlide(slide, index)}
     </section>
   `).join("");
-  const resolvedSlidesHtml = replacePrintableLogoSource(slidesHtml, printableLogoSrc);
 
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -5159,7 +5114,7 @@ body{
 </style>
 </head>
 <body>
-  <main class="print-root">${resolvedSlidesHtml}</main>
+  <main class="print-root">${slidesHtml}</main>
 </body>
 </html>`;
 }
