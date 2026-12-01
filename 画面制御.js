@@ -33,7 +33,6 @@ const SYSTEM_TEMPLATE_IDS = [
 ];
 const PRIMARY_SYSTEM_TEMPLATE_ID = SYSTEM_TEMPLATE_IDS[0];
 const SYSTEM_TEMPLATE_ID_SET = new Set(SYSTEM_TEMPLATE_IDS);
-const KB_LOGO_RELATIVE_PATH = "./素材/求人ボックスロゴ.png";
 
 const NUMERIC_STYLE_KEYS = new Set([
   "titleSize",
@@ -737,18 +736,19 @@ function buildTemplatePayloadHumanAgency() {
       pageTitle: "まず結論 ― どちらが向いているか",
       leftHeader: "人材紹介（成果報酬型）",
       rightHeader: "求人ボックス（おすすめ）",
-      goal1: "○ 採用が決まったときのみ支払いが発生",
-      goal1D: "○ ピンポイント・高単価職種に向く",
-      goal2: "△ 採用1名あたりの費用が高額になりやすい",
-      goal2D: "△ 複数採用になると費用総額が膨らみやすい",
-      goal5: "△ 採用単価の改善余地が見えにくい",
-      goal3: "○ 初期費用なし・掲載無料から始められる",
-      goal3D: "○ 月の予算上限を自社でコントロールできる",
-      goal4: "○ 求人内容の改善で採用単価を下げられる",
-      goal4D: "○ 複数職種・継続採用に向いている",
-      goal6: "○ データを見ながら毎月改善できる",
-      bottomLabel: "フッター",
-      bottomText: "紹介を卒業する必要はありません。役割分担して併用することで、それぞれの強みを活かした採用が可能です。"
+      goal1: "",
+      goal1D: "○ 採用が決まったときのみ支払いが発生\n○ ピンポイント・高単価職種に向く\n△ 採用1名あたりの費用が高額になりやすい\n△ 複数採用になると費用総額が膨らみやすい\n△ 採用単価の改善余地が見えにくい",
+      goal2: "", goal2D: "",
+      goal5: "", goal5D: "",
+      goal3: "",
+      goal3D: "○ 初期費用なし・掲載無料から始められる\n○ 月の予算上限を自社でコントロールできる\n○ 求人内容の改善で採用単価を下げられる\n○ 複数職種・継続採用に向いている\n○ データを見ながら毎月改善できる",
+      goal4: "", goal4D: "",
+      goal6: "", goal6D: "",
+      bottomLabel: "",
+      bottomText: "紹介を卒業する必要はありません。役割分担して併用することで、それぞれの強みを活かした採用が可能です。",
+      compare1Label: "", compare1Value: "",
+      compare2Label: "", compare2Value: "",
+      compare3Label: "", compare3Value: ""
     }, { id: "strategy-human-agency-conclusion" }),
     buildPayloadSlide("cases", {
       pageTitle: "人材紹介との主な違い",
@@ -780,14 +780,19 @@ function buildTemplatePayloadHumanAgency() {
       pageTitle: "使い分けの考え方",
       leftHeader: "人材紹介が向くケース",
       rightHeader: "求人ボックスが向くケース",
-      goal1: "・高度な専門職・管理職の少数採用",
-      goal2: "・ピンポイントで1名だけ採りたい",
-      goal5: "・初期費用を抑えて成果が出た分だけ払いたい",
-      goal3: "・継続的な採用・常に母集団を作りたい",
-      goal4: "・複数職種・複数拠点での採用",
-      goal6: "・採用単価を下げながら採用したい",
+      goal1: "",
+      goal1D: "・高度な専門職・管理職の少数採用\n・ピンポイントで1名だけ採りたい\n・初期費用を抑えて成果が出た分だけ払いたい",
+      goal2: "", goal2D: "",
+      goal5: "", goal5D: "",
+      goal3: "",
+      goal3D: "・継続的な採用・常に母集団を作りたい\n・複数職種・複数拠点での採用\n・採用単価を下げながら採用したい",
+      goal4: "", goal4D: "",
+      goal6: "", goal6D: "",
       bottomLabel: "おすすめの組み合わせ",
-      bottomText: "人材紹介でピンポイントの専門職・管理職を補完しながら、\n求人ボックスで継続的な母集団形成 → 採用単価の最適化"
+      bottomText: "人材紹介でピンポイントの専門職・管理職を補完しながら、\n求人ボックスで継続的な母集団形成 → 採用単価の最適化",
+      compare1Label: "", compare1Value: "",
+      compare2Label: "", compare2Value: "",
+      compare3Label: "", compare3Value: ""
     }, { id: "strategy-human-agency-usage" }),
     buildPayloadSlide("cases", {
       pageTitle: "よくあるご質問",
@@ -889,17 +894,19 @@ function buildTemplatePayloadNoPaidHistory() {
       pageTitle: "まず結論 ― どちらを軸にすべきか",
       leftHeader: "無料掲載（補助・土台）",
       rightHeader: "有料掲載（おすすめ）",
-      goal1: "○ 費用0円で掲載できる",
-      goal1D: "△ 求人内容の質・更新・需要に左右される",
-      goal2: "△ 反応が出るまで時間がかかることがある",
-      goal2D: "△ 露出量のコントロールが難しい",
-      goal5: "△ 採用時期が読みにくい",
-      goal3: "○ クリックされた時のみ費用が発生",
-      goal3D: "○ 予算の上限は自社で決められる",
-      goal4: "○ 予算を入れれば露出を増やせる",
-      goal4D: "○ 応募の量・質を調整しやすい",
-      goal6: "○ データで改善しながら運用できる",
-      bottomText: "無料掲載をやめる必要はありません。無料で土台を作りながら、有料で露出を強化する使い方がおすすめです。"
+      goal1: "",
+      goal1D: "○ 費用0円で掲載できる\n△ 求人内容の質・更新・需要に左右される\n△ 反応が出るまで時間がかかることがある\n△ 露出量のコントロールが難しい\n△ 採用時期が読みにくい",
+      goal2: "", goal2D: "",
+      goal5: "", goal5D: "",
+      goal3: "",
+      goal3D: "○ クリックされた時のみ費用が発生\n○ 予算の上限は自社で決められる\n○ 予算を入れれば露出を増やせる\n○ 応募の量・質を調整しやすい\n○ データで改善しながら運用できる",
+      goal4: "", goal4D: "",
+      goal6: "", goal6D: "",
+      bottomLabel: "",
+      bottomText: "無料掲載をやめる必要はありません。無料で土台を作りながら、有料で露出を強化する使い方がおすすめです。",
+      compare1Label: "", compare1Value: "",
+      compare2Label: "", compare2Value: "",
+      compare3Label: "", compare3Value: ""
     }, { id: "strategy-no-paid-conclusion" }),
     buildPayloadSlide("cases", {
       pageTitle: "無料掲載と有料掲載の違い",
@@ -1040,24 +1047,19 @@ function buildTemplatePayloadHelloWork() {
       pageTitle: "まず結論 ― どちらが向いているか",
       leftHeader: "ハローワーク",
       rightHeader: "求人ボックス（おすすめ）",
-      goal1: "○ 原則無料で掲載できる",
-      goal1D: "○ 公的機関としての信頼性がある",
-      goal2: "△ Web検索層には届きにくい",
-      goal2D: "△ 修正・改善に手間がかかりやすい",
-      goal5: "△ 効果の可視化が限定的",
-      goal3: "○ 無料掲載＋必要に応じて有料で露出強化",
-      goal3D: "○ Web検索で仕事を探している層に届きやすい",
-      goal4: "○ 求人内容の修正・停止・再開が柔軟にできる",
-      goal4D: "○ クリック数・応募数・流入キーワードで改善可能",
-      goal6: "○ 最短即日から掲載開始できる",
-      bottomLabel: "フッター",
+      goal1: "",
+      goal1D: "○ 原則無料で掲載できる\n○ 公的機関としての信頼性がある\n△ Web検索層には届きにくい\n△ 修正・改善に手間がかかりやすい\n△ 効果の可視化が限定的",
+      goal2: "", goal2D: "",
+      goal5: "", goal5D: "",
+      goal3: "",
+      goal3D: "○ 無料掲載＋必要に応じて有料で露出強化\n○ Web検索で仕事を探している層に届きやすい\n○ 求人内容の修正・停止・再開が柔軟にできる\n○ クリック数・応募数・流入キーワードで改善可能\n○ 最短即日から掲載開始できる",
+      goal4: "", goal4D: "",
+      goal6: "", goal6D: "",
+      bottomLabel: "",
       bottomText: "ハローワークを卒業する必要はありません。併用することで、それぞれの強みを活かした採用活動が可能です。",
-      compare1Label: "",
-      compare1Value: "",
-      compare2Label: "",
-      compare2Value: "",
-      compare3Label: "",
-      compare3Value: ""
+      compare1Label: "", compare1Value: "",
+      compare2Label: "", compare2Value: "",
+      compare3Label: "", compare3Value: ""
     }, { id: "strategy-conclusion" }),
     buildPayloadSlide("cases", {
       pageTitle: "ハローワークとの主な違い",
@@ -1089,20 +1091,19 @@ function buildTemplatePayloadHelloWork() {
       pageTitle: "使い分けの考え方",
       leftHeader: "ハローワークが向くケース",
       rightHeader: "求人ボックスが向くケース",
-      goal1: "・公的なチャネルを活用した安定運用",
-      goal2: "・費用をかけずに幅広く掲載したい",
-      goal5: "・地域密着型の採用",
-      goal3: "・Web検索で仕事を探す層に届けたい",
-      goal4: "・複数職種・複数拠点で採用したい",
-      goal6: "・データを見ながら改善しながら運用したい",
+      goal1: "",
+      goal1D: "・公的なチャネルを活用した安定運用\n・費用をかけずに幅広く掲載したい\n・地域密着型の採用",
+      goal2: "", goal2D: "",
+      goal5: "", goal5D: "",
+      goal3: "",
+      goal3D: "・Web検索で仕事を探す層に届けたい\n・複数職種・複数拠点で採用したい\n・データを見ながら改善しながら運用したい",
+      goal4: "", goal4D: "",
+      goal6: "", goal6D: "",
       bottomLabel: "おすすめの組み合わせ",
       bottomText: "ハローワークで無料の基盤を維持しながら、\n求人ボックスでWeb検索層への広がり＋改善運用",
-      compare1Label: "",
-      compare1Value: "",
-      compare2Label: "",
-      compare2Value: "",
-      compare3Label: "",
-      compare3Value: ""
+      compare1Label: "", compare1Value: "",
+      compare2Label: "", compare2Value: "",
+      compare3Label: "", compare3Value: ""
     }, { id: "strategy-hello-work-usage" }),
     buildPayloadSlide("cases", {
       pageTitle: "よくあるご質問",
@@ -1368,7 +1369,7 @@ function buildTemplatePayloadIndeedGeneric() {
       goal3D: "年齢・性別・雇用形態などで配信を調整できるため、\n採用したい層に予算を集中させられます。",
       goal4: "インディードとの違い",
       goal4D: "インディードでは配信対象の調整に制限があるため、\n求めていない層にも予算が使われやすくなります。\n求人ボックスなら、届けたい層に絞ることで\n1応募あたりの費用を抑える運用が可能です。",
-      bottomLabel: "フッター",
+      bottomLabel: "",
       bottomText: "※ 除外・配信調整は該当ユーザーへの表示を完全になくすものではなく、表示の割合を調整する機能です。",
       compare1Label: "除外設定",
       compare1Value: "対象外検索からのクリックを抑制",
@@ -3395,7 +3396,7 @@ function renderSlide(slide, index, options = {}) {
         ${renderEditableBlock(slide, "cover-main", "表紙の中央ブロック", `
         <div class="cover-center">
           <div class="brand-lockup">
-            <img class="kb-logo-image" src="${KB_LOGO_RELATIVE_PATH}" alt="求人ボックス ロゴ">
+            <span class="brand-word">求人ボックス</span>
           </div>
           <div class="cover-line"></div>
           <div class="cover-sub">${text("subtitle")}</div>
@@ -3701,7 +3702,7 @@ function renderSlide(slide, index, options = {}) {
         ${renderEditableBlock(slide, "closing-main", "裏表紙の中央ブロック", `
         <div class="closing-center">
           <div class="brand-lockup">
-            <img class="kb-logo-image" src="${KB_LOGO_RELATIVE_PATH}" alt="求人ボックス ロゴ">
+            <span class="brand-word">求人ボックス</span>
           </div>
           <div class="closing-company">${text("company")}</div>
           <div class="closing-div">${rich("division")}</div>
@@ -4448,10 +4449,10 @@ function normalizeTemplateManagerFocus(mode) {
 function getTemplateManagerModeConfig(focus) {
   if (focus === "gift") {
     return {
-      title: "プレゼント（共有テンプレ書きだし）",
-      subtitle: "相手へ送るテンプレートを書きだす専用画面です。共有前の確認・複製・名前調整もここで完結します。",
-      listTitle: "プレゼント候補一覧",
-      emptyMessage: "プレゼントできるテンプレートがありません。<br>先に「今の資料をテンプレ登録」で追加してください。",
+      title: "テンプレートの書き出し",
+      subtitle: "共有用ファイル（.json）を書き出して、他の担当者へテンプレートを渡せます。複製・名前調整もここで完結します。",
+      listTitle: "書き出しできるテンプレート一覧",
+      emptyMessage: "書き出せるテンプレートがありません。<br>先に「今の資料をテンプレ登録」で追加してください。",
       primaryActionLabel: "今の資料をテンプレ登録",
       primaryAction: saveCurrentMasterTemplate,
       primaryActionGhost: true
@@ -4459,18 +4460,18 @@ function getTemplateManagerModeConfig(focus) {
   }
   if (focus === "happy") {
     return {
-      title: "ハッピー（共有テンプレ受け取り）",
-      subtitle: "受け取ったテンプレートを追加し、すぐに資料へ反映できます。まずは上の受け取りボタンから進めてください。",
-      listTitle: "受け取り後に使えるテンプレート一覧",
-      emptyMessage: "まだ受け取り済みテンプレートがありません。<br>上の「ハッピーで受け取る」から共有ファイルを読み込んでください。",
-      primaryActionLabel: "ハッピーで受け取る",
+      title: "テンプレートの読み込み",
+      subtitle: "他の担当者から受け取った共有ファイル（.json）を取り込み、そのまま資料へ反映できます。まずは上の読み込みボタンから進めてください。",
+      listTitle: "読み込み後に使えるテンプレート一覧",
+      emptyMessage: "まだ読み込み済みのテンプレートがありません。<br>上の「ファイルから読み込む」から共有ファイルを取り込んでください。",
+      primaryActionLabel: "ファイルから読み込む",
       primaryAction: openMasterTemplateImport,
       primaryActionGhost: false
     };
   }
   return {
     title: "登録テンプレート一覧",
-    subtitle: "普段使うテンプレートの適用・編集・更新・初期設定を管理します。共有はプレゼント、受け取りはハッピーを使います。",
+    subtitle: "普段使うテンプレートの適用・編集・更新・初期設定を管理します。ファイル共有は「書き出し」「読み込み」タブから行えます。",
     listTitle: "テンプレート管理一覧",
     emptyMessage: "登録テンプレートがありません。<br>「今の資料をテンプレ登録」で作成してください。",
     primaryActionLabel: "今の資料をテンプレ登録",
@@ -4483,7 +4484,7 @@ function renderTemplateManagerActions(template, focus, isDefault, isSystem) {
   const actions = [];
 
   if (focus === "gift") {
-    actions.push(`<button class="storage-action storage-action-primary" type="button" onclick="exportMasterTemplate('${template.id}')">プレゼント</button>`);
+    actions.push(`<button class="storage-action storage-action-primary" type="button" onclick="exportMasterTemplate('${template.id}')">ファイルに書き出し</button>`);
     actions.push(`<button class="storage-action" type="button" onclick="editMasterTemplate('${template.id}')">開いて確認</button>`);
     actions.push(`<button class="storage-action" type="button" onclick="duplicateMasterTemplate('${template.id}')">複製</button>`);
     if (!isSystem) {
@@ -5008,48 +5009,6 @@ function getPrintableBaseHref() {
   }
 }
 
-async function imageUrlToDataUrl(url) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      try {
-        const canvas = document.createElement("canvas");
-        canvas.width = img.naturalWidth || img.width;
-        canvas.height = img.naturalHeight || img.height;
-        const context = canvas.getContext("2d");
-        if (!context) {
-          resolve("");
-          return;
-        }
-        context.drawImage(img, 0, 0);
-        resolve(canvas.toDataURL("image/png"));
-      } catch (error) {
-        resolve("");
-      }
-    };
-    img.onerror = () => resolve("");
-    img.src = url;
-  });
-}
-
-async function resolvePrintableLogoSrc() {
-  const absoluteLogoUrl = (() => {
-    try {
-      return new URL(KB_LOGO_RELATIVE_PATH, getPrintableBaseHref()).href;
-    } catch (error) {
-      return KB_LOGO_RELATIVE_PATH;
-    }
-  })();
-  const dataUrl = await imageUrlToDataUrl(absoluteLogoUrl);
-  return dataUrl || absoluteLogoUrl;
-}
-
-function replacePrintableLogoSource(html, logoSrc) {
-  const safeLogoSrc = escapeHtml(logoSrc || KB_LOGO_RELATIVE_PATH);
-  const logoSrcPattern = /src="\.\/素材\/求人ボックスロゴ\.png"/g;
-  return html.replace(logoSrcPattern, `src="${safeLogoSrc}"`);
-}
-
 async function waitForElementImages(element, timeoutMs = 3200) {
   if (!element) {
     return;
@@ -5107,13 +5066,11 @@ async function readAppStylesheet() {
 async function buildPrintableHtml(activeSlides) {
   const cssText = await readAppStylesheet();
   const printableBaseHref = getPrintableBaseHref();
-  const printableLogoSrc = await resolvePrintableLogoSrc();
   const slidesHtml = activeSlides.map((slide, index) => `
     <section class="print-page">
       ${renderSlide(slide, index)}
     </section>
   `).join("");
-  const resolvedSlidesHtml = replacePrintableLogoSource(slidesHtml, printableLogoSrc);
 
   return `<!DOCTYPE html>
 <html lang="ja">
@@ -5157,7 +5114,7 @@ body{
 </style>
 </head>
 <body>
-  <main class="print-root">${resolvedSlidesHtml}</main>
+  <main class="print-root">${slidesHtml}</main>
 </body>
 </html>`;
 }

@@ -135,8 +135,23 @@ body.app-modal-open .export-overlay{
   color:#fff;
   border-color:transparent;
 }
+.btn-primary{
+  background:linear-gradient(135deg,var(--ui-accent),#5b87e6);
+  color:#fff;
+  border-color:transparent;
+  box-shadow:0 10px 24px rgba(49,96,210,.24);
+}
+.btn-primary:hover{
+  box-shadow:0 14px 32px rgba(49,96,210,.32);
+}
 .btn-ghost{
   background:var(--ui-surface-soft);
+}
+.topbar-divider{
+  width:1px;
+  height:22px;
+  background:var(--ui-border);
+  margin:0 4px;
 }
 
 .workspace{

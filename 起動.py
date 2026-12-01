@@ -6,7 +6,6 @@ import os
 import sys
 import webbrowser
 import http.server
-import threading
 import socket
 import base64
 import subprocess
@@ -108,9 +107,6 @@ def launch_browser(base_dir):
     handler = http.server.SimpleHTTPRequestHandler
     httpd = http.server.HTTPServer(('127.0.0.1', port), handler)
 
-    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
-    thread.start()
-
     url = f"http://127.0.0.1:{port}/提案資料ビルダー.html"
     print(f"ブラウザで起動します: {url}")
     webbrowser.open(url)
@@ -122,7 +118,9 @@ def launch_browser(base_dir):
         httpd.serve_forever()
     except KeyboardInterrupt:
         print("\n終了します...")
+    finally:
         httpd.shutdown()
+        httpd.server_close()
 
 def main():
     # HTMLファイルのパスを取得

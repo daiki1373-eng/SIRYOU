@@ -13,14 +13,15 @@
 <div class="app">
   <header class="topbar">
     <div class="topbar-actions">
-      <button class="btn" id="undo-button" type="button" onclick="undoHistory()">↻</button>
-      <button class="btn" id="redo-button" type="button" onclick="redoHistory()">↺</button>
-      <button class="btn" type="button" onclick="openTemplateManager('template')">テンプレ</button>
-      <button class="btn" type="button" onclick="openTemplateManager('gift')">プレゼント</button>
-      <button class="btn" type="button" onclick="openTemplateManager('happy')">ハッピー</button>
+      <button class="btn" id="undo-button" type="button" onclick="undoHistory()" title="元に戻す (Ctrl+Z)">↻ 元に戻す</button>
+      <button class="btn" id="redo-button" type="button" onclick="redoHistory()" title="やり直す (Ctrl+Y)">↺ やり直す</button>
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <button class="btn" type="button" onclick="openTemplateManager('template')">テンプレート</button>
+      <button class="btn" type="button" onclick="openSaveManager('open')" title="保存パターンを開く (Ctrl+S)">保存パターン</button>
       <button class="btn" type="button" onclick="openReviewPanel()">最終チェック</button>
-      <button class="btn btn-ghost" type="button" onclick="resetState()">リスタート</button>
-      <button class="btn" type="button" onclick="exportPDF()">PDF</button>
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <button class="btn btn-ghost" type="button" onclick="resetState()">初期化</button>
+      <button class="btn btn-primary" type="button" onclick="exportPDF()">PDFを保存</button>
     </div>
   </header>
 
@@ -133,7 +134,7 @@
     <div class="template-head">
       <div>
         <h3 id="template-title">登録テンプレート一覧</h3>
-        <p id="template-subtitle">使う・編集・相手へ送る（プレゼント）をこの一覧から行えます。受け取りはハッピーです。</p>
+        <p id="template-subtitle">テンプレートの適用・編集・書き出し・読み込みをここから行えます。</p>
       </div>
       <div class="template-head-actions">
         <button class="btn btn-ghost" id="template-primary-action" type="button" onclick="saveCurrentMasterTemplate()">新規テンプレ作成</button>
@@ -142,14 +143,14 @@
     </div>
 
     <div class="template-focus-tabs">
-      <button class="mini-btn is-selected" id="template-focus-template" type="button" onclick="setTemplateManagerFocus('template')">テンプレ</button>
-      <button class="mini-btn" id="template-focus-gift" type="button" onclick="setTemplateManagerFocus('gift')">プレゼント</button>
-      <button class="mini-btn" id="template-focus-happy" type="button" onclick="setTemplateManagerFocus('happy')">ハッピー</button>
+      <button class="mini-btn is-selected" id="template-focus-template" type="button" onclick="setTemplateManagerFocus('template')">使う</button>
+      <button class="mini-btn" id="template-focus-gift" type="button" onclick="setTemplateManagerFocus('gift')">書き出し</button>
+      <button class="mini-btn" id="template-focus-happy" type="button" onclick="setTemplateManagerFocus('happy')">読み込み</button>
     </div>
 
     <div class="template-receive-card hidden" id="template-receive-card">
-      <p>テンプレート共有ファイルを受け取る場合は、ここからハッピーを実行してください。</p>
-      <button class="btn" type="button" onclick="openMasterTemplateImport()">ハッピーで受け取る</button>
+      <p>共有されたテンプレートファイル（.json）をこのアプリに取り込みます。</p>
+      <button class="btn" type="button" onclick="openMasterTemplateImport()">ファイルから読み込む</button>
     </div>
 
     <div class="storage-list-wrap">
